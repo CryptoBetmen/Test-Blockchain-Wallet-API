@@ -11,6 +11,8 @@ import { MoralisProvider } from '@/blockchain/providers/moralis.provider';
 import { MetaplexProvider } from '@/blockchain/providers/metaplex.provider';
 import { WatchWalletDto } from '@/wallet/dto/watch-wallet.dto';
 
+const SOLANA_EXAMPLE_ADDRESS = '9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM';
+
 describe('WalletService', () => {
   let service: WalletService;
   let redis: { get: jest.Mock; set: jest.Mock; hset: jest.Mock; hgetall: jest.Mock };
@@ -87,7 +89,7 @@ describe('WalletService', () => {
   });
 
   describe('getBalance', () => {
-    const address = '9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM';
+    const address = SOLANA_EXAMPLE_ADDRESS;
 
     it('returns cached balance when cache hit', async () => {
       const cached: Record<string, unknown> = {
@@ -137,7 +139,7 @@ describe('WalletService', () => {
   describe('watchWallet', () => {
     it('saves wallet to watchlist and returns success', async () => {
       const dto: WatchWalletDto = {
-        address: '9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM',
+        address: SOLANA_EXAMPLE_ADDRESS,
         label: 'Test Wallet',
       };
 
@@ -160,7 +162,7 @@ describe('WalletService', () => {
 
     it('saves wallet without label when label omitted', async () => {
       const dto: WatchWalletDto = {
-        address: '9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM',
+        address: SOLANA_EXAMPLE_ADDRESS,
       };
 
       const result = await service.watchWallet(dto);

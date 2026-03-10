@@ -276,10 +276,12 @@ export class WalletService {
         chain: this.moralis.evmChainId,
       });
       const list = res.result ?? [];
-      return (list as Array<{ token?: { contractAddress?: string; name?: string; symbol?: string; decimals?: number }; value?: string }>).map((item) => {
+      return list.map((item) => {
         const decimals = item.token?.decimals ?? 18;
+        const contractAddress = item.token?.contractAddress;
+        const addressStr = typeof contractAddress === 'string' ? contractAddress : String(contractAddress ?? '');
         return {
-          contractAddress: (item.token?.contractAddress ?? '').toLowerCase(),
+          contractAddress: addressStr.toLowerCase(),
           name: item.token?.name ?? '',
           symbol: item.token?.symbol ?? '',
           balance: formatBalance(item.value ?? '0', decimals),
