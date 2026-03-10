@@ -2,53 +2,33 @@ import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import Moralis from 'nest-moralis';
 
-/**
- * Moralis — unified multi-chain API for tokens, NFTs, prices, and more.
- * Works for both EVM chains and Solana. Requires a free API key.
- *
- * Get a free API key: https://admin.moralis.io
- * Docs: https://docs.moralis.io
- *
- * EVM chain IDs for API calls:
- *   Ethereum → '0x1'    BNB Chain → '0x38'    Polygon → '0x89'
- *
- * Usage examples (in WalletService):
- *
- *   // EVM — ERC-20 token balances
- *   const response = await Moralis.EvmApi.token.getWalletTokenBalances({
- *     address,
- *     chain: this.moralis.evmChainId,
- *   })
- *   response.result // array of token balance objects
- *
- *   // EVM — NFTs owned by wallet
- *   const nfts = await Moralis.EvmApi.nft.getWalletNFTs({
- *     address,
- *     chain: this.moralis.evmChainId,
- *   })
- *
- *   // Solana — SPL token balances
- *   const tokens = await Moralis.SolApi.account.getSPLs({ address, network: 'mainnet' })
- *
- *   // Solana — NFTs
- *   const nfts = await Moralis.SolApi.account.getNFTs({ address, network: 'mainnet' })
- */
+interface MoralisSdk {
+  EvmApi: {
+    token: { getWalletTokenBalances: (opts: { address: string; chain: string }) => Promise<{ result: unknown[] }> };
+    nft: { getWalletNFTs: (opts: { address: string; chain: string }) => Promise<{ result: unknown[] }> };
+  };
+  SolApi: {
+    account: {
+      getSPL: (opts: { address: string; network: string }) => Promise<{ result?: unknown[]; raw?: unknown[] } | { toJSON: () => { result?: unknown[] } }>;
+      getNFTs: (opts: { address: string; network: string }) => Promise<{ result?: unknown[] } | { toJSON: () => { result?: unknown[] } }>;
+    };
+  };
+  start: (config: { apiKey: string }) => Promise<void>;
+}
 
 const EVM_CHAIN_IDS: Record<string, string> = {
   ethereum: '0x1',
-  bnb:      '0x38',
-  polygon:  '0x89',
+  bnb: '0x38',
+  polygon: '0x89',
 };
 
 @Injectable()
 export class MoralisProvider implements OnModuleInit {
   private readonly logger = new Logger(MoralisProvider.name);
 
-  /** EVM chain ID string for the active network (e.g. '0x1') */
   evmChainId: string;
 
-  /** Re-exported Moralis module for use in services */
-  readonly sdk = Moralis;
+  readonly sdk: MoralisSdk = Moralis as unknown as MoralisSdk;
 
   private initialized = false;
 
