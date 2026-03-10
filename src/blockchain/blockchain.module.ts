@@ -1,11 +1,11 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
-import { EvmProvider } from './providers/evm.provider';
-import { SolanaProvider } from './providers/solana.provider';
-import { Web3Provider } from './providers/web3.provider';
-import { TonProvider } from './providers/ton.provider';
-import { MoralisProvider } from './providers/moralis.provider';
-import { MetaplexProvider } from './providers/metaplex.provider';
+import { EvmProvider } from '@/blockchain/providers/evm.provider';
+import { SolanaProvider } from '@/blockchain/providers/solana.provider';
+import { Web3Provider } from '@/blockchain/providers/web3.provider';
+import { TonProvider } from '@/blockchain/providers/ton.provider';
+import { MoralisProvider } from '@/blockchain/providers/moralis.provider';
+import { MetaplexProvider } from '@/blockchain/providers/metaplex.provider';
 
 @Module({
   imports: [ConfigModule],

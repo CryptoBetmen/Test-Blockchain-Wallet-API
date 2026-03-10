@@ -1,14 +1,14 @@
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import { RedisService } from '../redis/redis.service';
-import { EvmProvider } from '../blockchain/providers/evm.provider';
-import { SolanaProvider } from '../blockchain/providers/solana.provider';
-import { Web3Provider } from '../blockchain/providers/web3.provider';
-import { TonProvider } from '../blockchain/providers/ton.provider';
-import { MoralisProvider } from '../blockchain/providers/moralis.provider';
-import { MetaplexProvider } from '../blockchain/providers/metaplex.provider';
-import { WatchWalletDto } from './dto/watch-wallet.dto';
+import { RedisService } from '@/redis/redis.service';
+import { EvmProvider } from '@/blockchain/providers/evm.provider';
+import { SolanaProvider } from '@/blockchain/providers/solana.provider';
+import { Web3Provider } from '@/blockchain/providers/web3.provider';
+import { TonProvider } from '@/blockchain/providers/ton.provider';
+import { MoralisProvider } from '@/blockchain/providers/moralis.provider';
+import { MetaplexProvider } from '@/blockchain/providers/metaplex.provider';
+import { WatchWalletDto } from '@/wallet/dto/watch-wallet.dto';
 import {
   WalletBalance,
   Transaction,
@@ -17,12 +17,12 @@ import {
   BalanceAlert,
   TokenBalance,
   NftItem,
-} from '../blockchain/types/blockchain.types';
+} from '@/blockchain/types/blockchain.types';
 import {
   WALLET_BALANCE_CHANGED,
   WalletBalanceChangedEvent,
-} from './events/wallet-balance-changed.event';
-import { formatBalance, hasBalanceChanged } from '../utils/decimal.utils';
+} from '@/wallet/events/wallet-balance-changed.event';
+import { formatBalance, hasBalanceChanged } from '@/utils/decimal.utils';
 import { PublicKey } from '@solana/web3.js';
 
 const CACHE_KEYS = {

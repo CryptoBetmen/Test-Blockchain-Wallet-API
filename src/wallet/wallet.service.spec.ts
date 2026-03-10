@@ -1,15 +1,15 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { ConfigService } from '@nestjs/config';
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import { WalletService } from './wallet.service';
-import { RedisService } from '../redis/redis.service';
-import { EvmProvider } from '../blockchain/providers/evm.provider';
-import { SolanaProvider } from '../blockchain/providers/solana.provider';
-import { Web3Provider } from '../blockchain/providers/web3.provider';
-import { TonProvider } from '../blockchain/providers/ton.provider';
-import { MoralisProvider } from '../blockchain/providers/moralis.provider';
-import { MetaplexProvider } from '../blockchain/providers/metaplex.provider';
-import { WatchWalletDto } from './dto/watch-wallet.dto';
+import { WalletService } from '@/wallet/wallet.service';
+import { RedisService } from '@/redis/redis.service';
+import { EvmProvider } from '@/blockchain/providers/evm.provider';
+import { SolanaProvider } from '@/blockchain/providers/solana.provider';
+import { Web3Provider } from '@/blockchain/providers/web3.provider';
+import { TonProvider } from '@/blockchain/providers/ton.provider';
+import { MoralisProvider } from '@/blockchain/providers/moralis.provider';
+import { MetaplexProvider } from '@/blockchain/providers/metaplex.provider';
+import { WatchWalletDto } from '@/wallet/dto/watch-wallet.dto';
 
 describe('WalletService', () => {
   let service: WalletService;

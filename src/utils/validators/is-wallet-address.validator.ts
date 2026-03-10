@@ -4,7 +4,7 @@ import {
   ValidatorConstraint,
   ValidatorConstraintInterface,
 } from 'class-validator';
-import { isValidEvmAddress, isValidSolanaAddress } from '../address.utils';
+import { isValidEvmAddress, isValidSolanaAddress } from '@/utils/address.utils';
 
 /**
  * Custom class-validator constraint that accepts both EVM (0x...) and Solana (base58) addresses.
