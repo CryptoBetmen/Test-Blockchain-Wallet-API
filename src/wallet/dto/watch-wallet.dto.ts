@@ -1,6 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsNotEmpty, IsOptional, IsString, MaxLength } from 'class-validator';
-import { IsWalletAddress } from '../../utils/validators/is-wallet-address.validator';
+import { IsWalletAddress } from '@/utils/validators/is-wallet-address.validator';
 
 export class WatchWalletDto {
   @ApiProperty({

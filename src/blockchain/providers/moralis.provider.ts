@@ -2,20 +2,6 @@ import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import Moralis from 'nest-moralis';
 
-interface MoralisSdk {
-  EvmApi: {
-    token: { getWalletTokenBalances: (opts: { address: string; chain: string }) => Promise<{ result: unknown[] }> };
-    nft: { getWalletNFTs: (opts: { address: string; chain: string }) => Promise<{ result: unknown[] }> };
-  };
-  SolApi: {
-    account: {
-      getSPL: (opts: { address: string; network: string }) => Promise<{ result?: unknown[]; raw?: unknown[] } | { toJSON: () => { result?: unknown[] } }>;
-      getNFTs: (opts: { address: string; network: string }) => Promise<{ result?: unknown[] } | { toJSON: () => { result?: unknown[] } }>;
-    };
-  };
-  start: (config: { apiKey: string }) => Promise<void>;
-}
-
 const EVM_CHAIN_IDS: Record<string, string> = {
   ethereum: '0x1',
   bnb: '0x38',
@@ -28,11 +14,11 @@ export class MoralisProvider implements OnModuleInit {
 
   evmChainId: string;
 
-  readonly sdk: MoralisSdk = Moralis as unknown as MoralisSdk;
+  readonly sdk: typeof Moralis = Moralis;
 
   private initialized = false;
 
-  constructor(private readonly configService: ConfigService) {}
+  constructor(private readonly configService: ConfigService) { }
 
   async onModuleInit() {
     const apiKey = this.configService.get<string>('MORALIS_API_KEY', '');

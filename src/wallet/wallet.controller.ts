@@ -15,9 +15,9 @@ import {
   ApiResponse,
   ApiBody,
 } from '@nestjs/swagger';
-import { WalletService } from './wallet.service';
-import { WatchWalletDto } from './dto/watch-wallet.dto';
-import { GetTransactionsDto } from './dto/get-transactions.dto';
+import { WalletService } from '@/wallet/wallet.service';
+import { WatchWalletDto } from '@/wallet/dto/watch-wallet.dto';
+import { GetTransactionsDto } from '@/wallet/dto/get-transactions.dto';
 
 @ApiTags('wallet')
 @Controller()

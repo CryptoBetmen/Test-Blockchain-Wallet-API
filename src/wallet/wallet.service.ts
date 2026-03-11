@@ -1,14 +1,14 @@
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import { RedisService } from '../redis/redis.service';
-import { EvmProvider } from '../blockchain/providers/evm.provider';
-import { SolanaProvider } from '../blockchain/providers/solana.provider';
-import { Web3Provider } from '../blockchain/providers/web3.provider';
-import { TonProvider } from '../blockchain/providers/ton.provider';
-import { MoralisProvider } from '../blockchain/providers/moralis.provider';
-import { MetaplexProvider } from '../blockchain/providers/metaplex.provider';
-import { WatchWalletDto } from './dto/watch-wallet.dto';
+import { RedisService } from '@/redis/redis.service';
+import { EvmProvider } from '@/blockchain/providers/evm.provider';
+import { SolanaProvider } from '@/blockchain/providers/solana.provider';
+import { Web3Provider } from '@/blockchain/providers/web3.provider';
+import { TonProvider } from '@/blockchain/providers/ton.provider';
+import { MoralisProvider } from '@/blockchain/providers/moralis.provider';
+import { MetaplexProvider } from '@/blockchain/providers/metaplex.provider';
+import { WatchWalletDto } from '@/wallet/dto/watch-wallet.dto';
 import {
   WalletBalance,
   Transaction,
@@ -17,12 +17,12 @@ import {
   BalanceAlert,
   TokenBalance,
   NftItem,
-} from '../blockchain/types/blockchain.types';
+} from '@/blockchain/types/blockchain.types';
 import {
   WALLET_BALANCE_CHANGED,
   WalletBalanceChangedEvent,
-} from './events/wallet-balance-changed.event';
-import { formatBalance, hasBalanceChanged } from '../utils/decimal.utils';
+} from '@/wallet/events/wallet-balance-changed.event';
+import { formatBalance, hasBalanceChanged } from '@/utils/decimal.utils';
 import { PublicKey } from '@solana/web3.js';
 
 const CACHE_KEYS = {
@@ -276,10 +276,12 @@ export class WalletService {
         chain: this.moralis.evmChainId,
       });
       const list = res.result ?? [];
-      return (list as Array<{ token?: { contractAddress?: string; name?: string; symbol?: string; decimals?: number }; value?: string }>).map((item) => {
+      return list.map((item) => {
         const decimals = item.token?.decimals ?? 18;
+        const contractAddress = item.token?.contractAddress;
+        const addressStr = typeof contractAddress === 'string' ? contractAddress : String(contractAddress ?? '');
         return {
-          contractAddress: (item.token?.contractAddress ?? '').toLowerCase(),
+          contractAddress: addressStr.toLowerCase(),
           name: item.token?.name ?? '',
           symbol: item.token?.symbol ?? '',
           balance: formatBalance(item.value ?? '0', decimals),

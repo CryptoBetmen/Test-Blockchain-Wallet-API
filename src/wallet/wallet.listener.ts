@@ -1,10 +1,10 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
-import { RedisService } from '../redis/redis.service';
+import { RedisService } from '@/redis/redis.service';
 import {
   WALLET_BALANCE_CHANGED,
   WalletBalanceChangedEvent,
-} from './events/wallet-balance-changed.event';
+} from '@/wallet/events/wallet-balance-changed.event';
 
 const ALERTS_KEY = 'wallet:alerts';
 const MAX_ALERTS = 50;
